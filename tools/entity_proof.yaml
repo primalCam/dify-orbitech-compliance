@@ -5,7 +5,7 @@ identity:
     en_US: "EntityProof: Business Verification"
 description:
   human:
-    en_US: "Verify a business by name, EU VAT number, LEI, French SIREN/SIRET or UK company number."
+    en_US: "Verify a business by name, EU VAT number, LEI, French SIREN/SIRET or UK Companies House company number."
   llm: "Verify a business entity using an entity name, EU VAT number, LEI, French SIREN/SIRET, or UK Companies House number, with optional country filter. Uses checksum checks and public registries such as GLEIF and EU VIES."
 parameters:
   - name: query

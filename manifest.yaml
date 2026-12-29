@@ -1,11 +1,11 @@
-version: 0.0.1
+version: 0.0.2
 type: plugin
 author: primalcam
 name: orbitech_compliance
 label:
   en_US: Orbitech Compliance & Data
 description:
-  en_US: Sanctions screening, e-invoice, bank file, X12 EDI, KYB, SEC financials, SBOM and domain security checks through the Orbitech API.
+  en_US: Sanctions screening, e-invoice validation, bank file and bank statement parsing, X12 EDI, KYB, SEC filings and financials, SBOM and domain security (DMARC) checks through the Orbitech API.
 icon: icon.svg
 icon_dark: icon-dark.svg
 tags:
@@ -23,7 +23,7 @@ plugins:
   tools:
     - provider/orbitech_compliance.yaml
 meta:
-  version: 0.0.1
+  version: 0.0.2
   arch:
     - amd64
     - arm64

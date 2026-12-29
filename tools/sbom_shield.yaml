@@ -5,7 +5,7 @@ identity:
     en_US: "SbomShield: SBOM Audit"
 description:
   human:
-    en_US: "Audit a CycloneDX or SPDX SBOM for NTIA and EU CRA elements, licenses and known CVEs."
+    en_US: "Audit a CycloneDX or SPDX SBOM for NTIA and EU CRA elements, licenses and known vulnerabilities (CVEs)."
   llm: "Audit a software bill of materials (CycloneDX or SPDX JSON) for NTIA minimum elements, EU CRA readiness, license policy and known vulnerabilities from OSV."
 parameters:
   - name: sbom

@@ -5,7 +5,7 @@ identity:
     en_US: "DomainPosture: Vendor Domain Security"
 description:
   human:
-    en_US: "Run a passive security posture check on a vendor domain (email authentication, DNS, TLS, headers)."
+    en_US: "Run a passive security posture check on a vendor domain (email authentication with SPF, DKIM and DMARC, DNS, TLS, headers)."
   llm: "Assess the public security posture of a domain: SPF, DKIM, DMARC, DNSSEC, CAA, TLS and HTTPS redirect, security headers and security.txt. Provide a bare domain such as example.com."
 parameters:
   - name: domain
