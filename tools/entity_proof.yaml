@@ -5,8 +5,8 @@ identity:
     en_US: "EntityProof: Business Verification"
 description:
   human:
-    en_US: "Verify a business by name, EU VAT number, LEI, French SIREN/SIRET or UK Companies House company number."
-  llm: "Verify a business entity using an entity name, EU VAT number, LEI, French SIREN/SIRET, or UK Companies House number, with optional country filter. Uses checksum checks and public registries such as GLEIF and EU VIES."
+    en_US: "Verify a business by name, EU VAT number, LEI or French SIREN/SIRET."
+  llm: "Verify a business entity using an entity name, EU VAT number, LEI or French SIREN/SIRET, with optional country filter. Uses checksum checks and public registries such as GLEIF and EU VIES."
 parameters:
   - name: query
     type: string
@@ -50,8 +50,8 @@ parameters:
     label:
       en_US: "UK Company Number"
     human_description:
-      en_US: "UK Companies House company number."
-    llm_description: "UK Companies House company number."
+      en_US: "Optional reference only. Companies House lookup is not included, so also give the entity name."
+    llm_description: "Optional reference only; not looked up in Companies House. Always also provide the entity name."
     form: form
   - name: country
     type: string

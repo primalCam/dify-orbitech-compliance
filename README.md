@@ -4,11 +4,11 @@ A Dify tool plugin that gives workflows, chatflows and agents access to eight Or
 
 ## What agents use it for
 
-- **Vendor and supplier approval:** verify that a business exists (EntityProof, by name, EU VAT number, LEI, SIREN/SIRET or UK Companies House number), screen it against sanctions and exclusion lists (ClearScreen), and check its domain's email authentication (SPF, DKIM, DMARC), DNSSEC, TLS and security headers (DomainPosture).
+- **Vendor and supplier approval:** verify that a business exists (EntityProof, by name, EU VAT number, LEI or French SIREN/SIRET), screen it against sanctions and exclusion lists (ClearScreen), and check its domain's email authentication (SPF, DKIM, DMARC), DNSSEC, TLS and security headers (DomainPosture).
 - **Invoice checks:** validate e-invoice XML, including UBL 2.1, Peppol BIS 3.0, XRechnung 3.0 and Factur-X (InvoiceVerify), and screen the supplier name (ClearScreen).
 - **Bank files and bank statements:** turn NACHA ACH, BAI2, SWIFT MT940 or ISO 20022 files, including camt.053 statements, into JSON (RailParse).
 - **EDI checks:** validate ANSI X12 interchanges with SNIP Levels 1-4 (X12Forge).
-- **Company financials:** pull normalized SEC EDGAR XBRL financials and SEC filings data by ticker or CIK (EdgarPulse).
+- **Company financials:** pull normalized SEC EDGAR XBRL financials from SEC filings by ticker or CIK (EdgarPulse).
 - **Software supply chain:** audit a CycloneDX or SPDX SBOM for NTIA and EU CRA elements, license policy and known vulnerabilities from OSV (SbomShield).
 
 Installing the plugin is free. Running checks needs an Orbitech `orb_live_` API key with prepaid credits.
@@ -19,7 +19,7 @@ Installing the plugin is free. Running checks needs an Orbitech `orb_live_` API 
 | InvoiceVerify: E-Invoice Validation | Validates e-invoice XML (UBL 2.1, Peppol BIS 3.0, XRechnung 3.0, Factur-X) | `POST /v1/invoice-verify/validate` |
 | RailParse: Bank File Parsing | Parses NACHA ACH, BAI2, SWIFT MT940 or ISO 20022 files into JSON | `POST /v1/rail-parse/parse` |
 | X12Forge: ANSI X12 EDI Validation | Runs SNIP Levels 1-4 validation on ANSI X12 EDI | `POST /v1/x12-forge/validate` |
-| EntityProof: Business Verification | Verifies a business by name, EU VAT number, LEI, SIREN/SIRET or UK Companies House company number | `POST /v1/entity-proof/verify-entity` |
+| EntityProof: Business Verification | Verifies a business by name, EU VAT number, LEI or French SIREN/SIRET | `POST /v1/entity-proof/verify-entity` |
 | EdgarPulse: SEC EDGAR Financials | Returns normalized SEC EDGAR XBRL financials by ticker or CIK | `POST /v1/edgar-pulse/financials` |
 | SbomShield: SBOM Audit | Audits a CycloneDX or SPDX SBOM for NTIA and EU CRA elements, licenses and known vulnerabilities (CVEs) | `POST /v1/sbom-shield/audit` |
 | DomainPosture: Vendor Domain Security | Passive security posture check of a domain: email authentication (SPF, DKIM, DMARC), DNS, TLS and headers | `POST /v1/domain-posture/assess` |
@@ -50,7 +50,7 @@ Each tool returns the Orbitech API response as JSON.
 
 Vendor approval agent:
 ```
-You approve or flag new vendors. For each vendor, call EntityProof: Business Verification with the vendor's legal name or registration number, then ClearScreen: Sanctions Screening with the same name. If the vendor has a website, call DomainPosture: Vendor Domain Security with its bare domain, for example example.com. Reply with one line per check: verified or not found, sanctions decision (clear, review or match), and domain findings. If any check returns review or match, or a tool returns ok: false, say the vendor needs human review. Never invent a result.
+You approve or flag new vendors. For each vendor, call EntityProof: Business Verification with the vendor's legal name, EU VAT number or LEI, then ClearScreen: Sanctions Screening with the same name. If the vendor has a website, call DomainPosture: Vendor Domain Security with its bare domain, for example example.com. Reply with one line per check: verified or not found, sanctions decision (clear, review or match), and domain findings. If any check returns review or match, or a tool returns ok: false, say the vendor needs human review. Never invent a result.
 ```
 
 Invoice check agent:

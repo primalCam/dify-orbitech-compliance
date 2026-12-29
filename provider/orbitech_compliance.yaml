@@ -4,7 +4,7 @@ identity:
   label:
     en_US: Orbitech Compliance & Data
   description:
-    en_US: Sanctions screening, e-invoice validation, bank file and bank statement parsing, X12 EDI, KYB, SEC filings and financials, SBOM and domain security (DMARC) checks through the Orbitech API.
+    en_US: Sanctions screening, e-invoice validation, bank file and bank statement parsing, X12 EDI, KYB, SEC financials from SEC filings, SBOM and domain security (DMARC) checks through the Orbitech API.
   icon: icon.svg
   tags:
     - finance
