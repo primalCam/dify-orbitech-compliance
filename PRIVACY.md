@@ -24,28 +24,28 @@ Do not send real patient data or protected health information (PHI) through any 
 
 ## How the Orbitech API handles that data
 
-The following is based on the Orbitech API privacy policy (https://api.orbitechllc.com/privacy) and a review of the API gateway source code:
+The following follows the Orbitech API privacy policy (https://api.orbitechllc.com/privacy, effective December 28, 2026):
 
-- Request contents are processed in memory to produce the response. The published policy states they are not stored after the response is returned.
-- For billing and abuse prevention, the API stores account records tied to the API key: Stripe customer and checkout identifiers, prepaid credit balances, and a usage record for each call (API key ID, product, endpoint, credits charged, status code, latency and time). The usage record can also hold a short summary, such as the detected file format or whether a document was valid, or an error message when a request fails to process.
-- **Exception to zero retention:** for business verification (EntityProof), the API caches public registry lookup results (for example from GLEIF or EU VIES) in Cloudflare's cache, keyed by the identifier or name that was looked up, for up to about one hour.
+- The contents of requests (such as documents, names, identifiers, wallet addresses and domains) are processed in memory to produce the response. The API does not save request bodies as stored documents in its database. Limited records are kept:
+  - **Usage records.** For calls made with an API key, the API stores one usage record per call: the API key's internal ID, product, endpoint, credits charged, status code, processing time and timestamp. A record can also hold a short outcome summary, such as the detected file format, whether a document was valid, or a match count. If a request fails to process, the record can hold the error message, and some error messages include a small fragment of the submitted document, such as an XML tag name.
+  - **Business verification cache.** For EntityProof, the API caches public registry lookup results (for example from GLEIF, EU VIES or the French company register) in Cloudflare's cache and in short-lived server memory. The cache is keyed by the identifier or name that was looked up, and entries are kept for up to about one hour.
+- Screening receipts are returned to you and are not stored by the API. A receipt contains a cryptographic hash of the screening query, not the query text.
+- For billing and abuse prevention, the API stores account records tied to the API key: a SHA-256 hash of the key and a short key prefix, the email address provided at checkout (if any), Stripe customer, checkout and subscription identifiers, the credit balance and billing mode.
 - Orbitech states that it does not sell personal data.
 - Payments are processed by Stripe under Stripe's privacy policy (https://stripe.com/privacy). The plugin itself does not handle payments.
 
-## Third-party sources queried by the Orbitech API
+## Third parties that receive data from the Orbitech API
 
-For some checks, the Orbitech API queries public sources using only the identifier, domain or package data submitted:
+- Stripe, for payments and billing.
+- Cloudflare, which hosts the API and stores its database and caches, and which may keep operational logs under its own terms.
+- Public registries and data sources, which receive only the identifier, name, package or domain needed for the check: GLEIF (https://www.gleif.org/en/meta/privacy-policy), EU VIES and the French company search (recherche-entreprises.api.gouv.fr) for EntityProof; SEC EDGAR (https://www.sec.gov/privacy) for EdgarPulse; OSV.dev (https://osv.dev) for SbomShield package and version lookups; and Cloudflare's public DNS resolver for DomainPosture.
+- The domain being checked. DomainPosture sends requests to the domain you submit, so the operator of that domain can see them.
 
-- SEC EDGAR (https://www.sec.gov/privacy), for company financials.
-- GLEIF (https://www.gleif.org/en/meta/privacy-policy), EU VIES, the French company search (recherche-entreprises.api.gouv.fr), UK Companies House and SAM.gov, for business verification.
-- OSV.dev (https://osv.dev), for known-vulnerability lookups on SBOM package names and versions.
-- Public DNS resolvers, and the domain being assessed, for domain security checks.
-
-Sanctions screening compares the submitted name or identifier against official lists that Orbitech has already downloaded; the submitted name is not sent to the list publishers.
+Sanctions and exclusion screening compares the submitted name or identifier against official lists that Orbitech has already downloaded; the submitted name is not sent to the list publishers.
 
 ## Retention and deletion
 
-To ask about, correct or delete account data associated with your API key, contact Orbitech LLC at alphaglobalmedia@gmail.com. How long usage records are kept is not stated in the published policy.
+Account and usage records are kept while the account is active and as needed for billing, security and legal purposes. To ask about, correct or delete account data associated with your API key, contact Orbitech LLC at alphaglobalmedia@gmail.com. Orbitech will delete it unless it needs to keep it for those purposes.
 
 ## Contact
 

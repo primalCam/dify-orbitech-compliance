@@ -50,7 +50,7 @@ Results are informational software outputs. They are not legal, tax, financial, 
 
 ## Privacy
 
-See [PRIVACY.md](PRIVACY.md). Inputs and the API key are sent to https://api.orbitechllc.com only.
+See [PRIVACY.md](PRIVACY.md) and the [Orbitech Privacy Policy](https://api.orbitechllc.com/privacy). Inputs and the API key are sent to https://api.orbitechllc.com only. The Orbitech API processes request contents in memory and keeps limited records, such as per-call usage records and a short-lived cache of public business-registry lookups, as described there.
 
 Do not send real patient data or protected health information (PHI) through any tool, including X12Forge; use synthetic or de-identified data for healthcare EDI.
 
