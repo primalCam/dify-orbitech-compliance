@@ -46,5 +46,4 @@ parameters:
     form: form
 extra:
   python:
-    source: tools/orbitech_tools.py
-    class: EdgarPulseTool
+    source: tools/edgar_pulse.py

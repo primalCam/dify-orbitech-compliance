@@ -29,5 +29,4 @@ parameters:
     form: form
 extra:
   python:
-    source: tools/orbitech_tools.py
-    class: DomainPostureTool
+    source: tools/domain_posture.py

@@ -19,5 +19,4 @@ parameters:
     form: llm
 extra:
   python:
-    source: tools/orbitech_tools.py
-    class: X12ForgeTool
+    source: tools/x12_forge.py

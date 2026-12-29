@@ -10,5 +10,4 @@ description:
 parameters:
 extra:
   python:
-    source: tools/orbitech_tools.py
-    class: BalanceTool
+    source: tools/balance.py

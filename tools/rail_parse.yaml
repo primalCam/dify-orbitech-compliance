@@ -19,5 +19,4 @@ parameters:
     form: llm
 extra:
   python:
-    source: tools/orbitech_tools.py
-    class: RailParseTool
+    source: tools/rail_parse.py

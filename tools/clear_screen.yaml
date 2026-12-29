@@ -99,5 +99,4 @@ parameters:
     form: form
 extra:
   python:
-    source: tools/orbitech_tools.py
-    class: ClearScreenTool
+    source: tools/clear_screen.py

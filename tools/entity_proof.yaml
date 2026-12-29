@@ -64,5 +64,4 @@ parameters:
     form: form
 extra:
   python:
-    source: tools/orbitech_tools.py
-    class: EntityProofTool
+    source: tools/entity_proof.py
