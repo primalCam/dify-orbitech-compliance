@@ -1,0 +1,103 @@
+identity:
+  name: clear_screen
+  author: primalcam
+  label:
+    en_US: "ClearScreen: Sanctions Screening"
+description:
+  human:
+    en_US: "Screen a person, company, vessel, aircraft or crypto wallet against 7 official sanctions and exclusion lists."
+  llm: "Screen an individual, company, vessel, aircraft, or crypto wallet address against official sanctions and exclusion lists (OFAC SDN and Consolidated, UN Security Council, UK FCDO/OFSI, US BIS/DDTC Consolidated Screening List, HHS OIG LEIE, SAM.gov exclusions). Returns a decision of clear, review, or match with candidate matches and a signed audit receipt. Informational only, not legal advice."
+parameters:
+  - name: name
+    type: string
+    required: false
+    label:
+      en_US: "Name"
+    human_description:
+      en_US: "Name of the person, company, vessel or aircraft to screen. For a crypto wallet, use the wallet address field instead."
+    llm_description: "Name of the person, company, vessel or aircraft to screen. For a crypto wallet, use the wallet address field instead."
+    form: llm
+  - name: entity_type
+    type: select
+    required: false
+    label:
+      en_US: "Entity Type"
+    human_description:
+      en_US: "Type of the subject being screened."
+    llm_description: "Type of the subject being screened."
+    default: entity
+    options:
+      - value: "entity"
+        label:
+          en_US: "Entity"
+      - value: "individual"
+        label:
+          en_US: "Individual"
+      - value: "vessel"
+        label:
+          en_US: "Vessel"
+      - value: "aircraft"
+        label:
+          en_US: "Aircraft"
+      - value: "crypto"
+        label:
+          en_US: "Crypto Address"
+    form: form
+  - name: country
+    type: string
+    required: false
+    label:
+      en_US: "Country (ISO-2)"
+    human_description:
+      en_US: "Optional ISO 3166-1 alpha-2 country code, for example US."
+    llm_description: "Optional ISO 3166-1 alpha-2 country code, for example US."
+    form: form
+  - name: crypto_address
+    type: string
+    required: false
+    label:
+      en_US: "Crypto Wallet Address"
+    human_description:
+      en_US: "Optional wallet address for an exact-match check against OFAC SDN listed digital currency addresses."
+    llm_description: "Optional wallet address for an exact-match check against OFAC SDN listed digital currency addresses."
+    form: form
+  - name: npi
+    type: string
+    required: false
+    label:
+      en_US: "NPI"
+    human_description:
+      en_US: "Optional 10-digit US National Provider Identifier for an exact match against HHS OIG LEIE."
+    llm_description: "Optional 10-digit US National Provider Identifier for an exact match against HHS OIG LEIE."
+    form: form
+  - name: uei
+    type: string
+    required: false
+    label:
+      en_US: "UEI"
+    human_description:
+      en_US: "Optional 12-character SAM.gov Unique Entity Identifier for an exact match."
+    llm_description: "Optional 12-character SAM.gov Unique Entity Identifier for an exact match."
+    form: form
+  - name: cage
+    type: string
+    required: false
+    label:
+      en_US: "CAGE Code"
+    human_description:
+      en_US: "Optional 5-character CAGE code for an exact match."
+    llm_description: "Optional 5-character CAGE code for an exact match."
+    form: form
+  - name: min_score
+    type: string
+    required: false
+    label:
+      en_US: "Minimum Match Score"
+    human_description:
+      en_US: "Optional match threshold between 0 and 1. The API default is 0.8."
+    llm_description: "Optional match threshold between 0 and 1. The API default is 0.8."
+    form: form
+extra:
+  python:
+    source: tools/orbitech_tools.py
+    class: ClearScreenTool

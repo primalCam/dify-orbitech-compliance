@@ -1,0 +1,23 @@
+identity:
+  name: x12_forge
+  author: primalcam
+  label:
+    en_US: "X12Forge: ANSI X12 EDI Validation"
+description:
+  human:
+    en_US: "Run SNIP Levels 1-4 validation on an ANSI X12 EDI interchange."
+  llm: "Validate an ANSI X12 EDI interchange (for example 835, 837, 270/271, 850, 856, 810) with SNIP Levels 1-4 checks and return the validation findings."
+parameters:
+  - name: edi
+    type: string
+    required: true
+    label:
+      en_US: "ANSI X12 EDI Content"
+    human_description:
+      en_US: "Raw ANSI X12 EDI interchange, starting with ISA."
+    llm_description: "Raw ANSI X12 EDI interchange, starting with ISA."
+    form: llm
+extra:
+  python:
+    source: tools/orbitech_tools.py
+    class: X12ForgeTool

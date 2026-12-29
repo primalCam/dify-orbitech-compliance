@@ -1,0 +1,49 @@
+identity:
+  name: invoice_verify
+  author: primalcam
+  label:
+    en_US: "InvoiceVerify: E-Invoice Validation"
+description:
+  human:
+    en_US: "Validate e-invoice XML (UBL 2.1, Peppol BIS 3.0, XRechnung 3.0, Factur-X)."
+  llm: "Validate an electronic invoice in UBL 2.1, Peppol BIS 3.0, XRechnung 3.0 or Factur-X format and return the validation result with any rule violations."
+parameters:
+  - name: xml
+    type: string
+    required: true
+    label:
+      en_US: "Invoice XML"
+    human_description:
+      en_US: "Raw e-invoice XML, or a base64-encoded Factur-X/ZUGFeRD PDF."
+    llm_description: "Raw e-invoice XML, or a base64-encoded Factur-X/ZUGFeRD PDF."
+    form: llm
+  - name: profile
+    type: select
+    required: false
+    label:
+      en_US: "Profile"
+    human_description:
+      en_US: "Validation profile. Leave on auto-detect unless you know the profile."
+    llm_description: "Validation profile. Leave on auto-detect unless you know the profile."
+    default: auto
+    options:
+      - value: "auto"
+        label:
+          en_US: "Auto-Detect"
+      - value: "EN_16931_GENERIC"
+        label:
+          en_US: "EN 16931 Generic"
+      - value: "PEPPOL_BIS_3_0"
+        label:
+          en_US: "Peppol BIS 3.0"
+      - value: "XRECHNUNG_3_0"
+        label:
+          en_US: "XRechnung 3.0"
+      - value: "FACTUR_X_EN16931"
+        label:
+          en_US: "Factur-X EN 16931"
+    form: form
+extra:
+  python:
+    source: tools/orbitech_tools.py
+    class: InvoiceVerifyTool

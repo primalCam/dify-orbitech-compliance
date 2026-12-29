@@ -1,0 +1,35 @@
+identity:
+  author: primalcam
+  name: orbitech_compliance
+  label:
+    en_US: Orbitech Compliance & Data
+  description:
+    en_US: Sanctions screening, e-invoice, bank file, X12 EDI, KYB, SEC financials, SBOM and domain security checks through the Orbitech API.
+  icon: icon.svg
+  tags:
+    - finance
+    - business
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Orbitech API Key
+    placeholder:
+      en_US: orb_live_...
+    help:
+      en_US: One orb_live_ API key works for all eight Orbitech engines. Get a key at api.orbitechllc.com. The key is checked with GET /v1/billing/balance.
+    url: https://api.orbitechllc.com
+tools:
+  - tools/clear_screen.yaml
+  - tools/invoice_verify.yaml
+  - tools/rail_parse.yaml
+  - tools/x12_forge.yaml
+  - tools/entity_proof.yaml
+  - tools/edgar_pulse.yaml
+  - tools/sbom_shield.yaml
+  - tools/domain_posture.yaml
+  - tools/balance.yaml
+extra:
+  python:
+    source: provider/orbitech_compliance.py

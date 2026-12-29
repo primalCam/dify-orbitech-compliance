@@ -1,0 +1,23 @@
+identity:
+  name: rail_parse
+  author: primalcam
+  label:
+    en_US: "RailParse: Bank File Parsing"
+description:
+  human:
+    en_US: "Parse NACHA ACH, BAI2, SWIFT MT940 or ISO 20022 bank files into structured JSON."
+  llm: "Parse a bank or payment file in NACHA ACH, BAI2, SWIFT MT940 or ISO 20022 format and return the transactions as structured JSON."
+parameters:
+  - name: content
+    type: string
+    required: true
+    label:
+      en_US: "Bank File Content"
+    human_description:
+      en_US: "Raw content of the NACHA ACH, BAI2, SWIFT MT940 or ISO 20022 file."
+    llm_description: "Raw content of the NACHA ACH, BAI2, SWIFT MT940 or ISO 20022 file."
+    form: llm
+extra:
+  python:
+    source: tools/orbitech_tools.py
+    class: RailParseTool

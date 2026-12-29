@@ -1,0 +1,50 @@
+identity:
+  name: edgar_pulse
+  author: primalcam
+  label:
+    en_US: "EdgarPulse: SEC EDGAR Financials"
+description:
+  human:
+    en_US: "Get normalized SEC EDGAR XBRL financials for a US public company by ticker or CIK."
+  llm: "Return normalized financial figures from SEC EDGAR XBRL filings for a company identified by ticker or CIK, for annual (10-K) or quarterly (10-Q) periods."
+parameters:
+  - name: identifier
+    type: string
+    required: true
+    label:
+      en_US: "Ticker or SEC CIK"
+    human_description:
+      en_US: "Stock ticker such as AAPL, or SEC CIK number."
+    llm_description: "Stock ticker such as AAPL, or SEC CIK number."
+    form: llm
+  - name: period
+    type: select
+    required: false
+    label:
+      en_US: "Period"
+    human_description:
+      en_US: "Annual (10-K) or quarterly (10-Q)."
+    llm_description: "Annual (10-K) or quarterly (10-Q)."
+    default: annual
+    options:
+      - value: "annual"
+        label:
+          en_US: "Annual (10-K)"
+      - value: "quarterly"
+        label:
+          en_US: "Quarterly (10-Q)"
+    form: form
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Number of periods to return. The API default is 5."
+    llm_description: "Number of periods to return. The API default is 5."
+    default: 5
+    form: form
+extra:
+  python:
+    source: tools/orbitech_tools.py
+    class: EdgarPulseTool

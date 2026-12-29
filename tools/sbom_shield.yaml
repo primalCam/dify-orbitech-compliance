@@ -1,0 +1,53 @@
+identity:
+  name: sbom_shield
+  author: primalcam
+  label:
+    en_US: "SbomShield: SBOM Audit"
+description:
+  human:
+    en_US: "Audit a CycloneDX or SPDX SBOM for NTIA and EU CRA elements, licenses and known CVEs."
+  llm: "Audit a software bill of materials (CycloneDX or SPDX JSON) for NTIA minimum elements, EU CRA readiness, license policy and known vulnerabilities from OSV."
+parameters:
+  - name: sbom
+    type: string
+    required: true
+    label:
+      en_US: "SBOM JSON Content"
+    human_description:
+      en_US: "CycloneDX or SPDX SBOM as JSON text."
+    llm_description: "CycloneDX or SPDX SBOM as JSON text."
+    form: llm
+  - name: format
+    type: select
+    required: false
+    label:
+      en_US: "SBOM Format"
+    human_description:
+      en_US: "SBOM format. Use auto-detect unless known."
+    llm_description: "SBOM format. Use auto-detect unless known."
+    default: auto
+    options:
+      - value: "auto"
+        label:
+          en_US: "Auto-Detect"
+      - value: "cyclonedx"
+        label:
+          en_US: "CycloneDX"
+      - value: "spdx"
+        label:
+          en_US: "SPDX"
+    form: form
+  - name: skip_cve_lookup
+    type: boolean
+    required: false
+    label:
+      en_US: "Skip CVE Lookup"
+    human_description:
+      en_US: "Skip the live OSV vulnerability lookup."
+    llm_description: "Skip the live OSV vulnerability lookup."
+    default: false
+    form: form
+extra:
+  python:
+    source: tools/orbitech_tools.py
+    class: SbomShieldTool

@@ -1,0 +1,61 @@
+# Orbitech Compliance & Data
+
+A Dify tool plugin that gives workflows, chatflows and agents access to eight Orbitech compliance and data APIs through one Orbitech API key. All calls go to `https://api.orbitechllc.com`.
+
+| Tool | What it does | Endpoint |
+|---|---|---|
+| ClearScreen: Sanctions Screening | Screens a person, company, vessel, aircraft or crypto wallet against 7 official lists (OFAC SDN and Consolidated, UN Security Council, UK FCDO/OFSI, US BIS/DDTC Consolidated Screening List, HHS OIG LEIE, SAM.gov exclusions) | `POST /v1/clear-screen/screen` |
+| InvoiceVerify: E-Invoice Validation | Validates e-invoice XML (UBL 2.1, Peppol BIS 3.0, XRechnung 3.0, Factur-X) | `POST /v1/invoice-verify/validate` |
+| RailParse: Bank File Parsing | Parses NACHA ACH, BAI2, SWIFT MT940 or ISO 20022 files into JSON | `POST /v1/rail-parse/parse` |
+| X12Forge: ANSI X12 EDI Validation | Runs SNIP Levels 1-4 validation on ANSI X12 EDI | `POST /v1/x12-forge/validate` |
+| EntityProof: Business Verification | Verifies a business by name, EU VAT number, LEI, SIREN/SIRET or UK company number | `POST /v1/entity-proof/verify-entity` |
+| EdgarPulse: SEC EDGAR Financials | Returns normalized SEC EDGAR XBRL financials by ticker or CIK | `POST /v1/edgar-pulse/financials` |
+| SbomShield: SBOM Audit | Audits a CycloneDX or SPDX SBOM for NTIA and EU CRA elements, licenses and known CVEs | `POST /v1/sbom-shield/audit` |
+| DomainPosture: Vendor Domain Security | Passive security posture check of a domain | `POST /v1/domain-posture/assess` |
+| Check Credit Balance | Shows remaining prepaid credits on the key | `GET /v1/billing/balance` |
+
+## Requirements
+
+- An Orbitech `orb_live_` API key. The Orbitech API is a paid service that uses prepaid credits; there is no free tier. Pricing and API docs: https://api.orbitechllc.com
+- Outbound HTTPS access from Dify to `api.orbitechllc.com`.
+
+## Setup
+
+1. Install **Orbitech Compliance & Data** from the Dify Marketplace (or from the `.difypkg` file).
+2. Open **Plugins**, select **Orbitech Compliance & Data**, and choose to authorize it (or add the tool in a workflow and set up authorization there).
+3. Paste your `orb_live_` API key. Dify checks it with `GET https://api.orbitechllc.com/v1/billing/balance`.
+4. Add the tools you need to a workflow, chatflow or agent.
+
+## Usage
+
+Each tool returns the Orbitech API response as JSON.
+
+**Example: screen a company name with ClearScreen**
+
+1. Add the **ClearScreen: Sanctions Screening** tool to a workflow.
+2. Set **Name** to `Davita` and leave **Entity Type** as `Entity`.
+3. Run the workflow. The tool calls `POST /v1/clear-screen/screen`.
+
+The response includes `decision` (`clear`, `review` or `match`), `match_count`, the candidate `matches`, the versions of the lists used, and a signed audit receipt.
+
+Screening and validation results are informational decision-support outputs, not legal or compliance advice. Review potential matches yourself.
+
+If a required input is missing, the key is rejected, or credits run out, the tool returns a JSON object with `ok: false` and an `error` message, plus the same message as text.
+
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md). Inputs and the API key are sent to https://api.orbitechllc.com only.
+
+Do not send real patient data or protected health information (PHI) through any tool, including X12Forge; use synthetic or de-identified data for healthcare EDI.
+
+## Source
+
+Source repository: https://github.com/primalCam/dify-orbitech-compliance
+
+## Support
+
+Open an issue in the source repository, or email alphaglobalmedia@gmail.com.
+
+## License
+
+MIT

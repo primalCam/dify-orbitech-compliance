@@ -1,0 +1,68 @@
+identity:
+  name: entity_proof
+  author: primalcam
+  label:
+    en_US: "EntityProof: Business Verification"
+description:
+  human:
+    en_US: "Verify a business by name, EU VAT number, LEI, French SIREN/SIRET or UK company number."
+  llm: "Verify a business entity using an entity name, EU VAT number, LEI, French SIREN/SIRET, or UK Companies House number, with optional country filter. Uses checksum checks and public registries such as GLEIF and EU VIES."
+parameters:
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: "Entity Name"
+    human_description:
+      en_US: "Legal entity name to search for."
+    llm_description: "Legal entity name to search for."
+    form: llm
+  - name: vat_number
+    type: string
+    required: false
+    label:
+      en_US: "EU VAT Number"
+    human_description:
+      en_US: "EU VAT number, including the country prefix."
+    llm_description: "EU VAT number, including the country prefix."
+    form: llm
+  - name: lei
+    type: string
+    required: false
+    label:
+      en_US: "LEI"
+    human_description:
+      en_US: "20-character ISO 17442 Legal Entity Identifier."
+    llm_description: "20-character ISO 17442 Legal Entity Identifier."
+    form: llm
+  - name: siren
+    type: string
+    required: false
+    label:
+      en_US: "SIREN / SIRET"
+    human_description:
+      en_US: "9-digit French SIREN or 14-digit SIRET."
+    llm_description: "9-digit French SIREN or 14-digit SIRET."
+    form: form
+  - name: uk_company_number
+    type: string
+    required: false
+    label:
+      en_US: "UK Company Number"
+    human_description:
+      en_US: "UK Companies House company number."
+    llm_description: "UK Companies House company number."
+    form: form
+  - name: country
+    type: string
+    required: false
+    label:
+      en_US: "Country (ISO-2)"
+    human_description:
+      en_US: "Optional ISO 3166-1 alpha-2 country code filter."
+    llm_description: "Optional ISO 3166-1 alpha-2 country code filter."
+    form: form
+extra:
+  python:
+    source: tools/orbitech_tools.py
+    class: EntityProofTool

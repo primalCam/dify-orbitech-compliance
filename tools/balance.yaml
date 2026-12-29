@@ -1,0 +1,14 @@
+identity:
+  name: balance
+  author: primalcam
+  label:
+    en_US: "Check Credit Balance"
+description:
+  human:
+    en_US: "Show the remaining prepaid credits on the configured Orbitech API key."
+  llm: "Return the remaining prepaid credit balance for the configured Orbitech API key. Does not use credits."
+parameters:
+extra:
+  python:
+    source: tools/orbitech_tools.py
+    class: BalanceTool
