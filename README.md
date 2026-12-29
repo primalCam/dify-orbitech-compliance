@@ -42,6 +42,12 @@ Screening and validation results are informational decision-support outputs, not
 
 If a required input is missing, the key is rejected, or credits run out, the tool returns a JSON object with `ok: false` and an `error` message, plus the same message as text.
 
+## Terms and disclaimer
+
+Use of this plugin and of the Orbitech API is governed by the [Orbitech Terms of Service](https://api.orbitechllc.com/terms) and the [Orbitech Privacy Policy](https://api.orbitechllc.com/privacy). The plugin's own code is provided under the MIT License.
+
+Results are informational software outputs. They are not legal, tax, financial, medical or compliance advice, and they do not certify compliance with any law or standard. Sanctions and exclusion screening can produce false positives and can miss listed parties, so review potential matches against the official lists before acting. Do not send real patient data or protected health information; Orbitech does not offer a HIPAA business associate agreement.
+
 ## Privacy
 
 See [PRIVACY.md](PRIVACY.md). Inputs and the API key are sent to https://api.orbitechllc.com only.
